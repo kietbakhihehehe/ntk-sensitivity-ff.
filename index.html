@@ -1,0 +1,337 @@
+
+<header>
+  <div class="logo">⚡ NTK FF ⚡</div>
+
+  <div style="
+    color:#c084fc;
+    font-size:32px;
+    font-weight:900;
+    letter-spacing:5px;
+    text-align:center;
+    margin-top:8px;
+    text-shadow:0 0 10px #a855f7, 0 0 25px #9333ea;
+  ">
+    OB55
+  </div>
+
+  <p>FREE FIRE SENSITIVITY GENERATOR</p>
+  <div class="tag">ANDROID • IOS • ALL DEVICES</div>
+</header>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NTK SENSITIVITY FF</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:linear-gradient(145deg,#080817,#15102d,#071c29);
+  color:white;min-height:100vh;padding:20px;
+}
+.container{max-width:850px;margin:auto}
+header{text-align:center;padding:30px 10px}
+.logo{
+  font-size:38px;font-weight:900;letter-spacing:3px;
+  color:#00f5ff;text-shadow:0 0 20px #00cfff;
+}
+header p{color:#aaa;margin-top:10px}
+.tag{
+  display:inline-block;margin-top:15px;padding:8px 18px;
+  border:1px solid #00eaff;border-radius:30px;color:#00eaff;
+}
+.panel{
+  background:rgba(22,25,48,.95);
+  border:1px solid #333b65;border-radius:18px;
+  padding:22px;margin:18px 0;
+  box-shadow:0 0 25px #050515;
+}
+h2{color:#00eaff;margin-bottom:18px;font-size:21px}
+.tabs{display:flex;gap:12px;margin-bottom:20px}
+.tab{
+  flex:1;padding:14px;border:1px solid #45456d;
+  background:#17172e;color:white;border-radius:12px;
+  font-weight:bold;cursor:pointer;
+}
+.tab.active{
+  background:linear-gradient(90deg,#672bdb,#087fbd);
+  border-color:#00eaff;
+}
+label{display:block;margin:15px 0 8px;color:#d8d8e9}
+input,select{
+  width:100%;padding:14px;border-radius:10px;
+  background:#0b1022;border:1px solid #42476c;
+  color:white;font-size:15px;outline:none;
+}
+input:focus,select:focus{border-color:#00eaff}
+button{
+  border:0;cursor:pointer;font-weight:bold;
+  border-radius:10px;padding:14px;color:white;
+}
+.generate{
+  width:100%;margin-top:22px;
+  background:linear-gradient(90deg,#7737ed,#008dff);
+  font-size:17px;box-shadow:0 0 18px #5140bd;
+}
+.generate:active{transform:scale(.98)}
+.result{display:none}
+.device-name{
+  color:#00f5ff;text-align:center;font-size:19px;
+  margin-bottom:18px;font-weight:bold;
+}
+.grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.item{
+  background:#0d1730;border:1px solid #263d65;
+  padding:16px;border-radius:12px;text-align:center;
+}
+.item span{display:block;color:#aaa;font-size:13px}
+.item strong{display:block;color:#00f5ff;font-size:29px;margin-top:8px}
+.copy{
+  width:100%;margin-top:18px;background:#087d65;
+  font-size:15px;
+}
+.note{color:#999;font-size:12px;line-height:1.6;margin-top:15px}
+footer{text-align:center;padding:25px;color:#888;font-size:13px}
+@media(max-width:480px){
+ body{padding:12px}
+ .logo{font-size:29px}
+ .panel{padding:16px}
+ .grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">⚡ NTK FF ⚡</div>
+  <p>FREE FIRE SENSITIVITY GENERATOR</p>
+  <div class="tag">ANDROID • IOS • ALL DEVICES</div>
+</header>
+
+<div class="panel">
+  <h2>🎮 CHỌN HỆ ĐIỀU HÀNH</h2>
+  <div class="tabs">
+    <button class="tab active" id="androidTab"
+      onclick="setOS('Android')">🤖 ANDROID</button>
+    <button class="tab" id="iosTab"
+      onclick="setOS('iOS')">🍎 IOS</button>
+  </div>
+
+  <label>📱 Hãng / dòng máy</label>
+  <select id="brand">
+    <option value="Samsung">Samsung</option>
+    <option value="OPPO">OPPO</option>
+    <option value="Xiaomi">Xiaomi</option>
+    <option value="Redmi">Redmi</option>
+    <option value="Vivo">Vivo</option>
+    <option value="Realme">Realme</option>
+    <option value="Tecno">Tecno</option>
+    <option value="Infinix">Infinix</option>
+    <option value="Huawei">Huawei</option>
+    <option value="Khác">Hãng khác</option>
+  </select>
+
+  <label>✍️ Nhập tên model máy</label>
+  <input id="model" placeholder="Ví dụ: Samsung A55, OPPO A78...">
+
+  <label>⚡ Tần số quét màn hình</label>
+  <select id="hz">
+    <option value="60">60Hz</option>
+    <option value="90">90Hz</option>
+    <option value="120" selected>120Hz</option>
+    <option value="144">144Hz</option>
+  </select>
+
+  <label>🎯 Phong cách độ nhạy</label>
+  <select id="style">
+    <option value="balanced">Cân bằng</option>
+    <option value="headshot">Ưu tiên kéo tâm / headshot</option>
+    <option value="smooth">Êm và ổn định</option>
+  </select>
+
+  <button class="generate" onclick="generateSensitivity()">
+    ⚡ TẠO ĐỘ NHẠY NGAY
+  </button>
+</div>
+
+<div class="panel result" id="result">
+  <h2>🔥 KẾT QUẢ ĐỘ NHẠY NTK</h2>
+  <div class="device-name" id="deviceName"></div>
+  <div class="grid" id="values"></div>
+  <button class="copy" onclick="copyResult()">
+    📋 SAO CHÉP TẤT CẢ ĐỘ NHẠY
+  </button>
+  <p class="note">
+    Đây là thông số tham khảo để thử trong game.
+    Kết quả thực tế còn phụ thuộc vào thiết bị, cách cầm máy,
+    kích thước nút bắn và thói quen điều khiển.
+  </p>
+</div>
+
+<footer>
+  <p>© 2026 NTK SENSITIVITY FF</p>
+  <p>DESIGNED BY NTK • ALL DEVICES</p>
+</footer>
+</div>
+
+<script>
+let currentOS = "Android";
+let currentResult = "";
+
+const androidBrands = [
+ "Samsung","OPPO","Xiaomi","Redmi","Vivo",
+ "Realme","Tecno","Infinix","Huawei","Khác"
+];
+
+const iosBrands = ["Apple iPhone"];
+
+function setOS(os){
+ currentOS = os;
+ document.getElementById("androidTab").classList.toggle(
+   "active",os==="Android");
+ document.getElementById("iosTab").classList.toggle(
+   "active",os==="iOS");
+
+ const brand = document.getElementById("brand");
+ brand.innerHTML = "";
+
+ const brands = os==="Android" ? androidBrands : iosBrands;
+
+ brands.forEach(b=>{
+   const option=document.createElement("option");
+   option.value=b;
+   option.textContent=b;
+   brand.appendChild(option);
+ });
+
+ document.getElementById("model").placeholder =
+   os==="Android"
+   ? "Ví dụ: Samsung A55, OPPO A78..."
+   : "Ví dụ: iPhone 13, iPhone 15 Pro...";
+ document.getElementById("result").style.display="none";
+}
+
+function generateSensitivity(){
+ const brand=document.getElementById("brand").value;
+ const model=document.getElementById("model").value.trim();
+ const hz=Number(document.getElementById("hz").value);
+ const style=document.getElementById("style").value;
+
+ if(!model){
+   alert("Vui lòng nhập tên dòng máy!");
+   document.getElementById("model").focus();
+   return;
+ }
+
+ // Bộ thông số đề xuất theo phong cách và màn hình
+ let base = {
+   general:185,
+   red:180,
+   scope2:175,
+   scope4:165,
+   sniper:90,
+   free:150
+ };
+
+ let hzBonus = hz>=144 ? 4 : hz>=120 ? 2 : hz>=90 ? 1 : 0;
+
+ let styleBonus = {
+   balanced:0,
+   headshot:7,
+   smooth:-7
+ }[style];
+
+ const settings = [
+   ["Tổng quan",base.general],
+   ["Red Dot",base.red],
+   ["Ống ngắm 2X",base.scope2],
+   ["Ống ngắm 4X",base.scope4],
+   ["Ống ngắm súng ngắm",base.sniper],
+   ["Nhìn xung quanh",base.free]
+ ];
+
+ const values = settings.map((item,index)=>{
+   let value=item[1]+hzBonus+styleBonus;
+   if(index===4 && style==="headshot") value+=2;
+   return Math.max(0,Math.min(200,value));
+ });
+
+ const labels = settings.map(x=>x[0]);
+ const fireButton = style==="smooth" ? 48 :
+                   style==="headshot" ? 55 : 52;
+
+ document.getElementById("deviceName").textContent =
+   currentOS+" • "+brand+" • "+model+" • "+hz+"Hz";
+
+ const container=document.getElementById("values");
+ container.innerHTML="";
+
+ labels.forEach((label,i)=>{
+   const div=document.createElement("div");
+   div.className="item";
+
+   const span=document.createElement("span");
+   span.textContent=label;
+
+   const strong=document.createElement("strong");
+   strong.textContent=values[i];
+
+   div.appendChild(span);
+   div.appendChild(strong);
+   container.appendChild(div);
+ });
+
+ const fire=document.createElement("div");
+ fire.className="item";
+ const fireLabel=document.createElement("span");
+ fireLabel.textContent="Kích thước nút bắn tham khảo";
+ const fireValue=document.createElement("strong");
+ fireValue.textContent=fireButton+"%";
+ fire.appendChild(fireLabel);
+ fire.appendChild(fireValue);
+ container.appendChild(fire);
+
+ currentResult =
+ `NTK SENSITIVITY FF
+Hệ điều hành: ${currentOS}
+Thiết bị: ${brand} ${model}
+Màn hình: ${hz}Hz
+Phong cách: ${style}
+${labels.map((l,i)=>l+": "+values[i]).join("\n")}
+Kích thước nút bắn: ${fireButton}%`;
+
+ document.getElementById("result").style.display="block";
+ document.getElementById("result").scrollIntoView({
+   behavior:"smooth",block:"start"
+ });
+}
+
+function copyResult(){
+ if(!currentResult)return;
+ if(navigator.clipboard && window.isSecureContext){
+   navigator.clipboard.writeText(currentResult)
+    .then(()=>alert("Đã sao chép độ nhạy NTK!"))
+    .catch(()=>fallbackCopy());
+ }else{
+   fallbackCopy();
+ }
+}
+
+function fallbackCopy(){
+ const area=document.createElement("textarea");
+ area.value=currentResult;
+ document.body.appendChild(area);
+ area.select();
+ document.execCommand("copy");
+ area.remove();
+ alert("Đã sao chép độ nhạy NTK!");
+}
+</script>
+</body>
+</html>
